@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+<title>Just Us Two</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum: #3a1f2b;
+    --plum-deep: #24121b;
+    --rose: #d98a9c;
+    --rose-soft: #f4d8de;
+    --cream: #fdf6f0;
+    --gold: #d9a441;
+    --ink: #2c1c22;
+    --success: #7a9e7e;
+    --danger: #c76b5a;
+    --shadow: 0 20px 60px rgba(36,18,27,0.35);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; overflow-x:hidden;
+    width:100%;
+    background: var(--plum-deep);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+  }
+
+  .script{
+    font-family:'Caveat', cursive;
+  }
+
+  .ambient{
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    background: radial-gradient(circle at 20% 20%, #4a2534 0%, var(--plum-deep) 60%);
+  }
+  .drift{
+    position:absolute; bottom:-60px; font-size:22px; opacity:0.35;
+    animation: floatUp linear infinite;
+    filter: drop-shadow(0 0 6px rgba(217,164,65,0.25));
+  }
+  @keyframes floatUp{
+    0%{ transform: translateY(0) scale(0.9); opacity:0; }
+    10%{ opacity:0.45; }
+    90%{ opacity:0.35; }
+    100%{ transform: translateY(-115vh) scale(1.05); opacity:0; }
+  }
+
+  .screen{
+    position:relative; z-index:1;
+    min-height:100vh; width:100%;
+    display:none;
+    align-items:center; justify-content:center;
+    flex-direction:column;
+    padding: 40px 20px;
+    text-align:center;
+    opacity:0;
+  }
+  .screen.active{
+    display:flex;
+    animation: screenIn 0.9s ease forwards;
+  }
+  @keyframes screenIn{
+    from{ opacity:0; transform: translateY(24px) scale(0.98); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .card{
+    background: linear-gradient(160deg, var(--cream), #fbeee6);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 44px 34px;
+    max-width: 480px;
+    width:100%;
+    position:relative;
+    border: 1px solid rgba(217,164,65,0.25);
+  }
+
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size: 22px;
+    color: var(--rose);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    display:block;
+  }
+
+  .title{
+    font-size: clamp(26px, 5vw, 36px);
+    color: var(--plum);
+    margin-bottom: 14px;
+    line-height:1.15;
+  }
+
+  .subtitle{
+    color:#7a5c66;
+    font-size:15px;
+    line-height:1.6;
+    margin-bottom: 22px;
+  }
+
+  input[type="text"], input[type="password"]{
+    width:100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--rose-soft);
+    background:#fff;
+    font-family:'Nunito', sans-serif;
+    font-size:16px;
+    text-align:center;
+    letter-spacing: 2px;
+    color: var(--plum);
+    outline:none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  input[type="text"]:focus, input[type="password"]:focus{
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(217,138,156,0.2);
+  }
+
+  .hint{
+    margin-top: 10px;
+    font-size: 13px;
+    color:#a98a92;
+    font-style: italic;
+  }
+
+  button{
+    font-family:'Nunito', sans-serif;
+    font-weight:800;
+    font-size: 15px;
+    letter-spacing:0.3px;
+    border:none;
+    border-radius: 14px;
+    padding: 14px 26px;
+    cursor:pointer;
+    background: linear-gradient(135deg, var(--rose), #c76b83);
+    color: #fff;
+    margin-top: 18px;
+    box-shadow: 0 10px 24px rgba(199,107,131,0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  button:hover{ transform: translateY(-2px); box-shadow: 0 14px 28px rgba(199,107,131,0.45); }
+  button:active{ transform: translateY(0px) scale(0.98); }
+
+  .btn-ghost{
+    background: transparent;
+    color: var(--plum);
+    border: 2px solid var(--rose-soft);
+    box-shadow:none;
+  }
+
+  .shake{
+    animation: shake 0.5s ease;
+  }
+  @keyframes shake{
+    0%,100%{ transform: translateX(0); }
+    20%{ transform: translateX(-10px); }
+    40%{ transform: translateX(9px); }
+    60%{ transform: translateX(-6px); }
+    80%{ transform: translateX(4px); }
+  }
+
+  .error-msg{
+    color: var(--danger);
+    font-size: 13px;
+    margin-top: 10px;
+    min-height: 16px;
+    font-weight:700;
+  }
+
+  #screen-memes{ padding:0; }
+  .meme-stage{
+    position:relative;
+    width:100%; height:100vh;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .meme-slide{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column;
+    opacity:0;
+    transform: scale(1.06);
+    transition: opacity 1s ease, transform 1.4s ease;
+    pointer-events:none;
+  }
+  .meme-slide.show{
+    opacity:1;
+    transform: scale(1);
+  }
+  .meme-slide img{
+    max-width: min(88vw, 480px);
+    max-height: 62vh;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    object-fit:cover;
+    border: 4px solid rgba(255,255,255,0.85);
+  }
+  .meme-caption{
+    margin-top:16px;
+    font-family:'Caveat', cursive;
+    font-size: 24px;
+    color: var(--cream);
+    background: rgba(36,18,27,0.4);
+    padding: 6px 18px;
+    border-radius: 999px;
+  }
+  .meme-placeholder{
+    width: min(88vw, 480px);
+    height: 340px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #f4d8de, #d98a9c);
+    display:flex; align-items:center; justify-content:center;
+    flex-direction:column;
+    font-size: 60px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+    border: 4px solid rgba(255,255,255,0.85);
+  }
+  .meme-placeholder span{
+    font-family:'Nunito';
+    font-size:13px;
+    color:#5c2b3a;
+    margin-top:10px;
+    max-width: 80%;
+  }
+  .meme-progress-wrap{
+    position:absolute; bottom: 36px; left:50%; transform: translateX(-50%);
+    width: min(70vw, 320px);
+    height: 5px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow:hidden;
+    z-index:5;
+  }
+  .meme-progress-bar{
+    height:100%;
+    width:0%;
+    background: linear-gradient(90deg, var(--gold), var(--rose));
+    border-radius: 999px;
+    transition: width 0.2s linear;
+  }
+  .meme-title{
+    position:absolute; top: 40px; left:50%; transform: translateX(-50%);
+    color: var(--cream);
+    font-family:'Caveat', cursive;
+    font-size: 30px;
+    z-index:5;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  }
+
+  .qa-image-small{
+    width: 130px;
+    height: 130px;
+    border-radius: 18px;
+    object-fit: cover;
+    margin: 14px auto;
+    display:block;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+    border: 3px solid #fff;
+  }
+  .qa-image-placeholder-small{
+    width: 130px; height:130px;
+    border-radius:18px;
+    margin: 14px auto;
+    background: var(--rose-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 34px;
+    border: 3px dashed var(--rose);
+    color: var(--rose);
+  }
+
+  .options{
+    display:flex; flex-direction:column; gap:10px; margin-top: 18px;
+  }
+  .option-btn{
+    background:#fff;
+    color: var(--plum);
+    border: 2px solid var(--rose-soft);
+    box-shadow:none;
+    text-align:left;
+    padding: 14px 18px;
+    font-weight:700;
+    margin-top:0;
+  }
+  .option-btn:hover{
+    border-color: var(--rose);
+    background: var(--rose-soft);
+  }
+  .option-btn.correct{
+    background: var(--success) !important;
+    color:#fff !important;
+    border-color: var(--success) !important;
+  }
+  .option-btn.wrong{
+    background: var(--danger) !important;
+    color:#fff !important;
+    border-color: var(--danger) !important;
+    animation: shake 0.5s ease;
+  }
+
+  .big-reveal{
+    margin-top: 22px;
+    display:none;
+  }
+  .big-reveal.show{
+    display:block;
+    animation: popIn 0.7s cubic-bezier(.2,1.4,.4,1) forwards;
+  }
+  @keyframes popIn{
+    from{ opacity:0; transform: scale(0.6); }
+    to{ opacity:1; transform: scale(1); }
+  }
+  .big-reveal img{
+    width: 100%;
+    max-width: 360px;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    border: 5px solid #fff;
+  }
+  .big-placeholder{
+    width:100%; max-width:360px; height:280px;
+    margin: 0 auto;
+    border-radius:22px;
+    background: linear-gradient(135deg,#f4d8de,#d9a441);
+    display:flex; align-items:center; justify-content:center;
+    font-size:52px;
+    box-shadow: var(--shadow);
+    border: 5px solid #fff;
+  }
+
+  .gallery{
+    display:none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .gallery.show{ display:grid; }
+  .gallery img, .gallery .ph{
+    width:100%; height: 140px;
+    object-fit:cover;
+    border-radius:16px;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    border: 3px solid #fff;
+    opacity:0;
+    animation: galleryIn 0.6s ease forwards;
+  }
+  .gallery .ph{
+    background: var(--rose-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 30px;
+    color:var(--rose);
+    border-style:dashed;
+  }
+  .gallery img:nth-child(1), .gallery .ph:nth-child(1){ animation-delay: 0.05s; }
+  .gallery img:nth-child(2), .gallery .ph:nth-child(2){ animation-delay: 0.2s; }
+  .gallery img:nth-child(3), .gallery .ph:nth-child(3){ animation-delay: 0.35s; }
+  .gallery img:nth-child(4), .gallery .ph:nth-child(4){ animation-delay: 0.5s; }
+  @keyframes galleryIn{
+    from{ opacity:0; transform: translateY(16px) scale(0.92); }
+    to{ opacity:1; transform: translateY(0) scale(1); }
+  }
+
+  .two-photo-row{
+    display:none;
+    gap:14px; margin-top:20px; justify-content:center; flex-wrap:wrap;
+  }
+  .two-photo-row.show{ display:flex; }
+  .two-photo-row img, .two-photo-row .ph{
+    width: 150px; height:190px;
+    object-fit:cover;
+    border-radius:18px;
+    box-shadow: var(--shadow);
+    border: 4px solid #fff;
+    transform: rotate(var(--r,0deg));
+  }
+  .two-photo-row .ph{
+    background: linear-gradient(160deg,#f4d8de,#d98a9c);
+    display:flex; align-items:center; justify-content:center;
+    font-size:30px; color:#7a2b3e;
+  }
+  .two-photo-row > *:nth-child(1){ --r:-4deg; }
+  .two-photo-row > *:nth-child(2){ --r:4deg; }
+
+  .heart-pop{
+    position:fixed;
+    z-index: 50;
+    pointer-events:none;
+    font-size: 22px;
+    animation: heartPop 1.6s ease forwards;
+  }
+  @keyframes heartPop{
+    0%{ opacity:0; transform: translateY(0) scale(0.5) rotate(0deg); }
+    15%{ opacity:1; }
+    100%{ opacity:0; transform: translateY(-140px) scale(1.2) rotate(30deg); }
+  }
+
+  .final-hearts{
+    font-size: 40px;
+    margin-bottom: 6px;
+  }
+  .final-msg{
+    font-family:'Caveat', cursive;
+    font-size: 24px;
+    color:#7a5c66;
+    line-height:1.5;
+    margin-top: 10px;
+  }
+
+  .comments-box{
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 2px dashed var(--rose-soft);
+    text-align:left;
+  }
+  .comments-box h3{
+    font-family:'Caveat', cursive;
+    font-size: 24px;
+    color: var(--plum);
+    margin-bottom: 10px;
+    text-align:center;
+  }
+  .comments-box textarea{
+    width:100%;
+    min-height: 70px;
+    border-radius: 14px;
+    border: 2px solid var(--rose-soft);
+    padding: 12px 14px;
+    font-family:'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--plum);
+    resize: vertical;
+    outline:none;
+  }
+  .comments-box textarea:focus{
+    border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(217,138,156,0.2);
+  }
+  .comments-box .save-row{
+    display:flex; align-items:center; gap:10px; margin-top:10px;
+  }
+  .comments-box input[type="text"].name-input{
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 13px;
+    letter-spacing: normal;
+    text-align:left;
+  }
+  .comments-list{
+    margin-top: 18px;
+    display:flex; flex-direction:column; gap:10px;
+    max-height: 260px;
+    overflow-y: auto;
+  }
+  .comment-item{
+    background:#fff;
+    border: 1px solid var(--rose-soft);
+    border-radius: 14px;
+    padding: 12px 14px;
+    animation: galleryIn 0.5s ease forwards;
+  }
+  .comment-item .who{
+    font-weight:800;
+    color: var(--plum);
+    font-size: 13px;
+  }
+  .comment-item .when{
+    font-size: 11px;
+    color:#b79aa2;
+    margin-left: 6px;
+    font-weight:600;
+  }
+  .comment-item .what{
+    margin-top: 4px;
+    font-size: 14px;
+    color:#5c3a44;
+    line-height:1.5;
+    letter-spacing:normal;
+  }
+  .comment-item .del{
+    float:right;
+    background:none;
+    border:none;
+    box-shadow:none;
+    color:#c9a3ab;
+    font-size:12px;
+    cursor:pointer;
+    padding:0;
+    margin:0;
+  }
+  .comments-empty{
+    text-align:center;
+    font-size: 13px;
+    color:#b79aa2;
+    font-style: italic;
+    margin-top: 14px;
+  }
+  .saved-tag{
+    font-size: 11px;
+    color: var(--success);
+    font-weight:800;
+    text-align:center;
+    margin-top:8px;
+    min-height:14px;
+  }
+
+  @media (max-width: 480px){
+    .card{ padding: 30px 20px; border-radius: 22px; }
+    .eyebrow{ font-size: 18px; }
+    .title{ font-size: clamp(22px, 6vw, 28px); }
+    .subtitle{ font-size: 14px; }
+    input[type="text"], input[type="password"]{
+      padding: 12px 14px;
+      font-size: 16px;
+      letter-spacing: 1.5px;
+    }
+    button{
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 14px;
+    }
+    .option-btn{ padding: 12px 14px; font-size: 14px; }
+
+    .meme-title{ top: 20px; font-size: 22px; }
+    .meme-progress-wrap{ bottom: 26px; width: 80vw; }
+    .meme-slide img{ max-width: 92vw; max-height: 56vh; }
+    .meme-placeholder{ width: 92vw; height: 280px; font-size: 44px; }
+    .meme-caption{ font-size: 18px; padding: 5px 14px; margin-top: 12px; }
+
+    .qa-image-small, .qa-image-placeholder-small{ width: 100px; height: 100px; }
+
+    .big-reveal img, .big-placeholder{ max-width: 100%; }
+    .big-placeholder{ height: 220px; font-size: 40px; }
+
+    .gallery{ gap: 8px; }
+    .gallery img, .gallery .ph{ height: 110px; }
+
+    .two-photo-row{ gap: 10px; }
+    .two-photo-row img, .two-photo-row .ph{ width: 42vw; height: 160px; max-width: 170px; }
+
+    .comments-box textarea{ font-size: 16px; }
+    .comment-item .what{ font-size: 13px; }
+  }
+
+  @media (max-width: 360px){
+    .card{ padding: 24px 16px; }
+    .title{ font-size: clamp(20px, 6.5vw, 24px); }
+    .meme-title{ font-size: 19px; }
+    .two-photo-row img, .two-photo-row .ph{ width: 44vw; height: 140px; }
+  }
+
+  @media (max-height: 480px) and (orientation: landscape){
+    .meme-title{ top: 10px; font-size: 18px; }
+    .meme-slide img{ max-height: 70vh; }
+    .meme-progress-wrap{ bottom: 12px; }
+    .screen{ padding: 20px 16px; }
+    .card{ padding: 24px 20px; }
+  }
+
+  @media (hover: none) and (pointer: coarse){
+    button, .option-btn{ -webkit-tap-highlight-color: rgba(217,138,156,0.25); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" id="ambient"></div>
+
+<!-- ============ SCREEN 1 : PASSWORD ============ -->
+<div class="screen active" id="screen-password">
+  <div class="card">
+    <span class="eyebrow">private &amp; just for us</span>
+    <h1 class="title">Enter our door</h1>
+    <p class="subtitle" id="passwordHintText">You know the numbers.</p>
+    <input type="password" id="passwordInput" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="off">
+    <div class="error-msg" id="passwordError"></div>
+    <button onclick="checkPassword()">Unlock</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN 2 : MEME SLIDESHOW ============ -->
+<div class="screen" id="screen-memes">
+  <div class="meme-stage" id="memeStage">
+    <div class="meme-title">for you, from me 🐾</div>
+
+    <div class="meme-slide show">
+      <img src="https://i.pinimg.com/originals/59/54/b4/5954b408c66525ad932faa693a647e3f.jpg" alt="meme 1" onerror="this.outerHTML='<div class=&quot;meme-placeholder&quot;>🐱<span>couldn\'t load image</span></div>'">
+      <div class="meme-caption">Hey, gotukolapanchi.</div>
+    </div>
+
+    <div class="meme-slide">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.qNfoguQF-UXY1F1MdXDXrAHaHY?rs=1&pid=ImgDetMain&o=7&rm=3" alt="meme 2" onerror="this.outerHTML='<div class=&quot;meme-placeholder&quot;>🐱<span>couldn\'t load image</span></div>'">
+      <div class="meme-caption">do you want to fight?</div>
+    </div>
+
+    <div class="meme-slide">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.3HMYjAjXyq0kGUAn3tROQwHaJp?rs=1&pid=ImgDetMain&o=7&rm=3" alt="meme 3" onerror="this.outerHTML='<div class=&quot;meme-placeholder&quot;>🐱<span>couldn\'t load image</span></div>'">
+      <div class="meme-caption">thuwakkuwak dunnoth mt wedi thiyanawada</div>
+    </div>
+
+    <div class="meme-slide">
+      <img src="https://ih1.redbubble.net/image.5379438998.7353/bg,f8f8f8-flat,750x,075,f-pad,750x1000,f8f8f8.jpg" alt="meme 4" onerror="this.outerHTML='<div class=&quot;meme-placeholder&quot;>🐱<span>couldn\'t load image</span></div>'">
+      <div class="meme-caption">gahagamuda?</div>
+    </div>
+
+    <div class="meme-slide">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.NKitSzWZ1aCLEIFDaG8MIwHaKr?rs=1&pid=ImgDetMain&o=7&rm=3" alt="meme 5" onerror="this.outerHTML='<div class=&quot;meme-placeholder&quot;>🐱<span>couldn\'t load image</span></div>'">
+      <div class="meme-caption">mn dannawa berenna ba kiyala</div>
+    </div>
+
+    <div class="meme-slide">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.lX4Qbajg48PeLa1-Xq-piwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="meme 6" onerror="this.outerHTML='<div class=&quot;meme-placeholder&quot;>🐱<span>couldn\'t load image</span></div>'">
+      <div class="meme-caption">kattiya ekkan awa dan waren.</div>
+    </div>
+
+    <div class="meme-progress-wrap"><div class="meme-progress-bar" id="memeProgressBar"></div></div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 3 : Q1 ============ -->
+<div class="screen" id="screen-q1">
+  <div class="card">
+    <span class="eyebrow">question one</span>
+    <h2 class="title">What's on your sticker pack?</h2>
+
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSkO42-wPrPSTYoI-3WfGzFIbK16Igg3nS0zO5Fl406cdgqBjK28jp4LIZ&s=10" class="qa-image-small" alt="hint" onerror="this.outerHTML='<div class=&quot;qa-image-placeholder-small&quot;>🥕</div>'">
+
+    <p class="subtitle">Hint's right above 👆</p>
+    <input type="text" id="q1-input" placeholder="Type your answer">
+    <div class="error-msg" id="q1-error"></div>
+    <button onclick="checkQ1()">Reveal</button>
+
+    <div class="big-reveal" id="q1-reveal">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSkO42-wPrPSTYoI-3WfGzFIbK16Igg3nS0zO5Fl406cdgqBjK28jp4LIZ&s=10" alt="sticker" onerror="this.outerHTML='<div class=&quot;big-placeholder&quot;>🎀</div>'">
+      <button onclick="goTo('screen-q2')">Next ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 4 : Q2 ============ -->
+<div class="screen" id="screen-q2">
+  <div class="card">
+    <span class="eyebrow">question two</span>
+    <h2 class="title">What's your favourite pet?</h2>
+    <input type="text" id="q2-input" placeholder="Type your answer">
+    <div class="error-msg" id="q2-error"></div>
+    <button onclick="checkQ2()">Reveal</button>
+
+    <div class="gallery" id="q2-reveal">
+      <img src="https://tse1.explicit.bing.net/th/id/OIP.Ox9HNn7brX1Z7nc3uLqdFAHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="cat 1" onerror="this.outerHTML='<div class=&quot;ph&quot;>🐈</div>'">
+      <img src="https://i.pinimg.com/originals/48/dc/79/48dc792e2bb1b2f43636c63bbc0d13da.jpg" alt="cat 2" onerror="this.outerHTML='<div class=&quot;ph&quot;>🐈</div>'">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.K9iPbhWLGEW5mpBbt5aO2wHaKi?rs=1&pid=ImgDetMain&o=7&rm=3" alt="cat 3" onerror="this.outerHTML='<div class=&quot;ph&quot;>🐈</div>'">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.Gp_WTUJn5ejYrvJzzdHSRwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="cat 4" onerror="this.outerHTML='<div class=&quot;ph&quot;>🐈</div>'">
+    </div>
+    <div id="q2-continue" style="display:none;">
+      <button onclick="goTo('screen-q3')">Next ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 5 : Q3 ============ -->
+<div class="screen" id="screen-q3">
+  <div class="card">
+    <span class="eyebrow">question three</span>
+    <h2 class="title">What is the book i gave you?</h2>
+    <div class="options" id="q3-options">
+      <button class="option-btn" onclick="handleQ3(0, this)">May Mara Concert</button>
+      <button class="option-btn" onclick="handleQ3(1, this)">kasthuri suwada</button>
+      <button class="option-btn" onclick="handleQ3(2, this)">maani</button>
+    </div>
+
+    <div class="two-photo-row" id="q3-reveal-photos">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.lunJP_rDr1R8h0URE2bcrQHaK4?rs=1&pid=ImgDetMain&o=7&rm=3" alt="us 1" onerror="this.outerHTML='<div class=&quot;ph&quot;>📷</div>'">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.qE0QS6_z4UCf6k-COLAHegHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="us 2" onerror="this.outerHTML='<div class=&quot;ph&quot;>📷</div>'">
+    </div>
+    <div id="q3-continue" style="display:none;">
+      <button onclick="goTo('screen-q4')">Next ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 6 : Q4 ============ -->
+<div class="screen" id="screen-q4">
+  <div class="card">
+    <span class="eyebrow">question four</span>
+    <h2 class="title">What did you say to me?</h2>
+    <div class="options" id="q4-options">
+      <button class="option-btn" onclick="handleQ4(0, this)">Amare Aiya</button>
+      <button class="option-btn" onclick="handleQ4(1, this)">pan batta</button>
+      <button class="option-btn" onclick="handleQ4(2, this)">Amalbiso</button>
+    </div>
+
+    <div class="big-reveal" id="q4-reveal">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMZasdDYdb-U8uiXAKZT4g2_j5cKVWtKKu60-4S_TZn1FflSFU3U7BHPyr0r-mxpNswIXMn7xUS_lFTRkjMMKXcXm7nnfAyAYR7Hnux5tiRX2gIVMEYm4vO3vx6J-AGUbiwFtGh-sp-S6M/w1200-h630-p-k-no-nu/Amara+%2526+Sal+mal.gif" alt="photo" onerror="this.outerHTML='<div class=&quot;big-placeholder&quot;>📷</div>'">
+      <button onclick="goTo('screen-q5')">Next ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 7 : Q5 ============ -->
+<div class="screen" id="screen-q5">
+  <div class="card">
+    <span class="eyebrow">question five</span>
+    <h2 class="title">What colour was your dress at the school get-together?</h2>
+    <p class="subtitle">Type in English, e.g. green</p>
+    <input type="text" id="q5-input" placeholder="Type the colour">
+    <div class="error-msg" id="q5-error"></div>
+    <button onclick="checkQ5()">Reveal</button>
+
+    <div class="big-reveal" id="q5-reveal">
+      <img src="https://www.selinadress.com/cdn/shop/files/a-line-lavender-floral-long-prom-dresses-charming-evening-gowns-sew0851_1200x.jpg?v=1690784085" alt="photo" onerror="this.outerHTML='<div class=&quot;big-placeholder&quot;>💜</div>'">
+    </div>
+    <div id="q5-continue" style="display:none;">
+      <button onclick="goTo('screen-q6')">Next ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 8 : Q6 ============ -->
+<div class="screen" id="screen-q6">
+  <div class="card">
+    <span class="eyebrow">question six</span>
+    <h2 class="title">What is his favourite cartoon?</h2>
+    <p class="subtitle">Type in English, e.g. spider man</p>
+    <input type="text" id="q6-input" placeholder="Type your answer">
+    <div class="error-msg" id="q6-error"></div>
+    <button onclick="checkQ6()">Reveal</button>
+
+    <div class="big-reveal" id="q6-reveal">
+      <img src="https://images.squarespace-cdn.com/content/v1/5133bc80e4b0c6fb04dcd6c4/83bd3a08-0e8f-4824-bd6e-9263becd020b/batman_keaton_89_e27_web.jpg" alt="photo" onerror="this.outerHTML='<div class=&quot;big-placeholder&quot;>🦇</div>'">
+    </div>
+    <div id="q6-continue" style="display:none;">
+      <button onclick="goTo('screen-final')">Continue ➜</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN 9 : FINAL ============ -->
+<div class="screen" id="screen-final">
+  <div class="card">
+    <div class="final-hearts">💛</div>
+    <h1 class="title">Hey, beautiful princess</h1>
+    <p class="final-msg">every answer here is a little piece of us. thnak you princes.</p>
+
+    <div class="comments-box">
+      <h3>leave a little note 🐾</h3>
+      <input type="text" id="commentName" class="name-input" placeholder="your name" maxlength="30">
+      <textarea id="commentText" placeholder="write something for us to keep..." maxlength="500"></textarea>
+      <div class="save-row">
+        <button onclick="saveComment()">Save note 💌</button>
+      </div>
+      <div class="saved-tag" id="savedTag"></div>
+      <div class="comments-list" id="commentsList"></div>
+      <div class="comments-empty" id="commentsEmpty" style="display:none;">no notes yet — be the first 🤍</div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const CONFIG = {
+  password: "1117",
+  passwordHint: "Our birthdays — first me next you — e.g. 0812",
+
+  memeSlideSeconds: 2.5,
+
+  q1: { answer: "sini pulun" },
+  q2: { answer: "cat" },
+  q3: { correctIndex: 0 },
+  q4: { correctIndex: 0 },
+  q5: { answer: "purple" },
+  q6: { answer: "bat man" }
+};
+
+(function ambientDrift(){
+  const wrap = document.getElementById('ambient');
+  const symbols = ['🐱','💗','🐾','🤍','🐈','💛','🐱','✨'];
+  const columns = 14;
+  for(let i=0;i<columns;i++){
+    const el = document.createElement('div');
+    el.className = 'drift';
+    el.textContent = symbols[i % symbols.length];
+    const laneWidth = 100 / columns;
+    const jitter = (Math.random()*0.5 - 0.25) * laneWidth;
+    el.style.left = (i*laneWidth + laneWidth/2 + jitter) + 'vw';
+    el.style.fontSize = (14 + Math.random()*16) + 'px';
+    el.style.animationDuration = (10 + Math.random()*14) + 's';
+    el.style.animationDelay = (Math.random()*10) + 's';
+    wrap.appendChild(el);
+  }
+})();
+
+function goTo(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function popHearts(count=14){
+  for(let i=0;i<count;i++){
+    setTimeout(() => {
+      const h = document.createElement('div');
+      h.className = 'heart-pop';
+      h.textContent = ['💛','💗','✨','🤍'][Math.floor(Math.random()*4)];
+      h.style.left = (10 + Math.random()*80) + 'vw';
+      h.style.top = (30 + Math.random()*40) + 'vh';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1700);
+    }, i*60);
+  }
+}
+
+/* ---------------- Screen 1: password ---------------- */
+document.getElementById('passwordHintText').textContent = "Hint: " + CONFIG.passwordHint;
+document.getElementById('passwordInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter') checkPassword();
+});
+function checkPassword(){
+  const val = document.getElementById('passwordInput').value.trim();
+  const card = document.querySelector('#screen-password .card');
+  if(val.toLowerCase() === CONFIG.password.toLowerCase()){
+    document.getElementById('passwordError').textContent = '';
+    goTo('screen-memes');
+    startMemeSlideshow();
+  } else {
+    document.getElementById('passwordError').textContent = "not quite — try again 💭";
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+  }
+}
+
+/* ---------------- Screen 2: meme slideshow ---------------- */
+let memeStarted = false;
+function startMemeSlideshow(){
+  if(memeStarted) return;
+  memeStarted = true;
+
+  const slides = document.querySelectorAll('#memeStage .meme-slide');
+  let idx = 0;
+  const slideMs = CONFIG.memeSlideSeconds * 1000;
+
+  const slideTimer = setInterval(() => {
+    slides[idx].classList.remove('show');
+    idx = (idx + 1) % slides.length;
+    slides[idx].classList.add('show');
+  }, slideMs);
+
+  const totalMs = 15000;
+  const bar = document.getElementById('memeProgressBar');
+  let elapsed = 0;
+  const tick = 100;
+  const progressTimer = setInterval(() => {
+    elapsed += tick;
+    bar.style.width = Math.min(100, (elapsed/totalMs)*100) + '%';
+    if(elapsed >= totalMs){
+      clearInterval(progressTimer);
+      clearInterval(slideTimer);
+      goTo('screen-q1');
+    }
+  }, tick);
+}
+
+/* ---------------- Screen 3: Q1 ---------------- */
+document.getElementById('q1-input').addEventListener('keydown', e => { if(e.key==='Enter') checkQ1(); });
+function checkQ1(){
+  const val = document.getElementById('q1-input').value.trim().toLowerCase();
+  const card = document.querySelector('#screen-q1 .card');
+  if(val === CONFIG.q1.answer.toLowerCase()){
+    document.getElementById('q1-error').textContent = '';
+    document.getElementById('q1-input').disabled = true;
+    document.getElementById('q1-reveal').classList.add('show');
+    popHearts(10);
+  } else {
+    document.getElementById('q1-error').textContent = "hmm, not it — think again 🥕";
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  }
+}
+
+/* ---------------- Screen 4: Q2 ---------------- */
+document.getElementById('q2-input').addEventListener('keydown', e => { if(e.key==='Enter') checkQ2(); });
+function checkQ2(){
+  const val = document.getElementById('q2-input').value.trim().toLowerCase();
+  const card = document.querySelector('#screen-q2 .card');
+  if(val === CONFIG.q2.answer.toLowerCase()){
+    document.getElementById('q2-error').textContent = '';
+    document.getElementById('q2-input').disabled = true;
+    document.getElementById('q2-reveal').classList.add('show');
+    document.getElementById('q2-continue').style.display = 'block';
+    popHearts(10);
+  } else {
+    document.getElementById('q2-error').textContent = "nope — try again 🐾";
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  }
+}
+
+/* ---------------- Screen 5: Q3 (multiple choice) ---------------- */
+function handleQ3(i, btn){
+  const buttons = document.querySelectorAll('#q3-options .option-btn');
+  if(i === CONFIG.q3.correctIndex){
+    buttons.forEach(b => b.disabled = true);
+    btn.classList.add('correct');
+    document.getElementById('q3-reveal-photos').classList.add('show');
+    document.getElementById('q3-continue').style.display = 'block';
+    popHearts(10);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 500);
+  }
+}
+
+/* ---------------- Screen 6: Q4 (multiple choice) ---------------- */
+function handleQ4(i, btn){
+  if(i === CONFIG.q4.correctIndex){
+    document.querySelectorAll('#q4-options .option-btn').forEach(b => b.disabled = true);
+    btn.classList.add('correct');
+    document.getElementById('q4-reveal').classList.add('show');
+    popHearts(10);
+  } else {
+    btn.classList.add('wrong');
+    setTimeout(() => btn.classList.remove('wrong'), 500);
+  }
+}
+
+/* ---------------- Screen 7: Q5 ---------------- */
+document.getElementById('q5-input').addEventListener('keydown', e => { if(e.key==='Enter') checkQ5(); });
+function checkQ5(){
+  const val = document.getElementById('q5-input').value.trim().toLowerCase();
+  const card = document.querySelector('#screen-q5 .card');
+  if(val === CONFIG.q5.answer.toLowerCase()){
+    document.getElementById('q5-error').textContent = '';
+    document.getElementById('q5-input').disabled = true;
+    document.getElementById('q5-reveal').classList.add('show');
+    document.getElementById('q5-continue').style.display = 'block';
+    popHearts(14);
+  } else {
+    document.getElementById('q5-error').textContent = "not quite the shade 💭";
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  }
+}
+
+/* ---------------- Screen 8: Q6 ---------------- */
+document.getElementById('q6-input').addEventListener('keydown', e => { if(e.key==='Enter') checkQ6(); });
+function checkQ6(){
+  const val = document.getElementById('q6-input').value.trim().toLowerCase();
+  const card = document.querySelector('#screen-q6 .card');
+  if(val === CONFIG.q6.answer.toLowerCase()){
+    document.getElementById('q6-error').textContent = '';
+    document.getElementById('q6-input').disabled = true;
+    document.getElementById('q6-reveal').classList.add('show');
+    document.getElementById('q6-continue').style.display = 'block';
+    popHearts(14);
+  } else {
+    document.getElementById('q6-error').textContent = "not quite — try again 🦇";
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+  }
+}
+
+/* ---------------- comments / notes (always saved on this device) ---------------- */
+const COMMENTS_KEY = "ourSecretComments";
+
+function loadComments(){
+  try{
+    const raw = localStorage.getItem(COMMENTS_KEY);
+    return raw ? JSON.parse(raw) : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function persistComments(list){
+  try{
+    localStorage.setItem(COMMENTS_KEY, JSON.stringify(list));
+  }catch(e){
+    console.error("Couldn't save note:", e);
+  }
+}
+
+function renderComments(){
+  const list = loadComments();
+  const wrap = document.getElementById('commentsList');
+  const empty = document.getElementById('commentsEmpty');
+  wrap.innerHTML = '';
+  if(list.length === 0){
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  [...list].reverse().forEach((c) => {
+    const originalIndex = list.indexOf(c);
+    const item = document.createElement('div');
+    item.className = 'comment-item';
+    const dateStr = new Date(c.time).toLocaleString();
+    item.innerHTML = `
+      <button class="del" onclick="deleteComment(${originalIndex})">remove</button>
+      <span class="who">${escapeHtml(c.name || 'anonymous')}</span><span class="when">${dateStr}</span>
+      <div class="what">${escapeHtml(c.text)}</div>
+    `;
+    wrap.appendChild(item);
+  });
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+function saveComment(){
+  const nameEl = document.getElementById('commentName');
+  const textEl = document.getElementById('commentText');
+  const tag = document.getElementById('savedTag');
+  const name = nameEl.value.trim();
+  const text = textEl.value.trim();
+
+  if(text === ""){
+    tag.style.color = 'var(--danger)';
+    tag.textContent = "write something first 🤍";
+    return;
+  }
+
+  const list = loadComments();
+  list.push({ name, text, time: Date.now() });
+  persistComments(list);
+
+  textEl.value = '';
+  tag.style.color = 'var(--success)';
+  tag.textContent = "saved 💾 — it'll stay here next time you open this page";
+  renderComments();
+  popHearts(6);
+
+  setTimeout(() => { tag.textContent = ''; }, 3000);
+}
+
+function deleteComment(index){
+  const list = loadComments();
+  list.splice(index, 1);
+  persistComments(list);
+  renderComments();
+}
+
+renderComments();
+</script>
+</body>
+</html>
